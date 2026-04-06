@@ -1,0 +1,70 @@
+/* ── RESET ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── DESIGN TOKENS ─────────────────────────────────────────── */
+:root {
+  --bg:           #0c0f0e;
+  --surface:      #131815;
+  --surface2:     #1a201b;
+  --surface3:     #212820;
+  --border:       rgba(255,255,255,0.07);
+  --border2:      rgba(255,255,255,0.12);
+
+  --accent:       #3dffa0;
+  --accent2:      #00e07a;
+  --accent-dim:   rgba(61,255,160,0.12);
+  --accent-glow:  rgba(61,255,160,0.25);
+
+  --red:          #ff5f5f;
+  --red-dim:      rgba(255,95,95,0.12);
+  --amber:        #ffc554;
+  --amber-dim:    rgba(255,197,84,0.12);
+  --blue:         #5fb4ff;
+
+  --text:         #e8ede9;
+  --text2:        #8f9e90;
+  --text3:        #4f5f51;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-mono:    'DM Mono', 'Courier New', monospace;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+
+  --radius:       12px;
+  --radius-sm:    8px;
+  --shadow:       0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg:    0 8px 48px rgba(0,0,0,0.6);
+  --transition:   0.2s ease;
+}
+
+/* ── BASE ──────────────────────────────────────────────────── */
+html, body, #root { height: 100%; }
+
+body {
+  background:           var(--bg);
+  color:                var(--text);
+  font-family:          var(--font-body);
+  font-size:            14px;
+  line-height:          1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── SCROLLBAR ─────────────────────────────────────────────── */
+::-webkit-scrollbar          { width: 4px; height: 4px; }
+::-webkit-scrollbar-track    { background: transparent; }
+::-webkit-scrollbar-thumb    { background: var(--border2); border-radius: 2px; }
+
+/* ── ANIMATIONS ────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in   { animation: fadeInUp 0.35s ease both; }
+.fade-in-1 { animation-delay: 0.05s; }
+.fade-in-2 { animation-delay: 0.10s; }
+.fade-in-3 { animation-delay: 0.15s; }
+.fade-in-4 { animation-delay: 0.20s; }
